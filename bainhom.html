@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự án tin lớp 12D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CẤU HÌNH MÀU SẮC VÀ FONT --- */
+        :root {
+            /* Dải màu Gradient chủ đạo (Tím sang Xanh dương) */
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            /* Dải màu phụ (Hồng sang Cam) */
+            --secondary-gradient: linear-gradient(to right, #ff758c 0%, #ff7eb3 100%);
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-body: #f7fafc;
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(102, 126, 234, 0.25);
+        }
+
+        /* --- CÁC THIẾT LẬP CHUNG --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* Cuộn trang mượt mà */
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.7;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png'); /* Hoa văn nền nhẹ */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* Tạo điểm nhấn màu sắc cho tiêu đề */
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        /* Container giới hạn chiều rộng */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- THANH ĐIỀU HƯỚNG (NAVBAR) --- */
+        nav {
+            background: var(--primary-gradient);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 15px;
+            transition: all 0.3s;
+            border-radius: 30px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* --- PHẦN HEADER LỚN (HERO SECTION) --- */
+        header.hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+            background: white;
+            border-bottom-left-radius: 50% 20%;
+            border-bottom-right-radius: 50% 20%;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header.hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        header.hero p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- CÁC SECTION NỘI DUNG (BỐ CỤC ZIGZAG) --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .zigzag-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 100px;
+        }
+
+        /* Đảo ngược thứ tự cho section chẵn để tạo hiệu ứng zigzag */
+        .zigzag-content.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-box {
+            flex: 1;
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 5px solid #764ba2; /* Điểm nhấn viền trái */
+        }
+
+        .text-box h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        /* Gạch chân trang trí dưới tiêu đề */
+        .text-box h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+
+        .image-box {
+            flex: 1;
+            position: relative;
+        }
+        
+        /* Trang trí ảnh */
+        .image-box img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 30px;
+            /* Tạo bóng màu sắc phía sau ảnh */
+            box-shadow: 20px 20px 60px var(--shadow-color),
+                        -20px -20px 60px rgba(255, 117, 140, 0.2);
+            transition: transform 0.5s;
+        }
+
+        .image-box:hover img {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        /* --- PHẦN THÀNH VIÊN NHÓM (GRID & CARDS) --- */
+        #nhom h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            padding: 20px;
+        }
+
+        /* Thiết kế thẻ thành viên */
+        .member-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent; /* Chuẩn bị cho viền gradient khi hover */
+            background-clip: padding-box;
+        }
+        
+        /* Hiệu ứng khi di chuột vào thẻ thành viên */
+        .member-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(118, 75, 162, 0.3);
+            /* Mẹo tạo viền gradient */
+        }
+        .member-card:hover::before {
+             content: '';
+             position: absolute;
+             top: 0; right: 0; bottom: 0; left: 0;
+             z-index: -1;
+             margin: -2px;
+             border-radius: inherit;
+             background: var(--primary-gradient);
+        }
+
+        .avatar-wrapper {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        /* Vòng tròn trang trí xoay quanh avatar */
+        .avatar-wrapper::after {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border-radius: 50%;
+            border: 2px dashed #764ba2;
+            animation: spin 10s linear infinite;
+            z-index: -1;
+        }
+
+        .member-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .role {
+            color: #ff758c;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hobbies {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        
+        /* --- TRÌNH PHÁT NHẠC NỔI --- */
+        .music-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            background: var(--bg-card);
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            border: 2px solid #ff7eb3;
+            animation: pulse 2s infinite;
+        }
+        
+        .music-icon {
+             font-size: 24px;
+             margin-right: 15px;
+             color: #ff758c;
+        }
+
+        /* Tùy chỉnh giao diện mặc định của thẻ audio (chỉ hoạt động tốt trên Chrome/Edge) */
+        audio::-webkit-media-controls-panel {
+            background-color: transparent;
+        }
+        audio::-webkit-media-controls-enclosure {
+            border-radius: 50px;
+            background-color: rgba(255,255,255,0.5);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+        }
+
+        /* --- ANIMATIONS (KEYFRAMES) --- */
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 126, 179, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 126, 179, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 126, 179, 0); }
+        }
+        
+        /* --- RESPONSIVE (Cho điện thoại) --- */
+        @media (max-width: 768px) {
+            header.hero h1 { font-size: 2.5rem; }
+            .zigzag-content, .zigzag-content.reverse {
+                flex-direction: column; /* Xếp chồng lên nhau trên mobile */
+                gap: 30px;
+            }
+            .text-box, .image-box img { width: 100%; height: auto; }
+            nav ul { gap: 10px; }
+            nav a { font-size: 0.9rem; padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#truong"><i class="fas fa-school"></i> Trường</a></li>
+            <li><a href="#lop"><i class="fas fa-users"></i> Lớp</a></li>
+            <li><a href="#nhom"><i class="fas fa-user-astronaut"></i> Nhóm</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Chào mừng đến với <span class="gradient-text">Không Gian Sáng Tạo</span> của Chúng Tôi</h1>
+            <p>Khám phá ngôi trường, tập thể lớp và những gương mặt "ưu tú" trong nhóm dự án này!</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section id="truong">
+            <div class="zigzag-content">
+                <div class="text-box">
+                    <h2><i class="fas fa-graduation-cap" style="color:#764ba2; margin-right:10px;"></i> Ngôi Trường Yêu Dấu</h2>
+                    <p>
+                        Chào mừng bạn đến với trường THSC và THPT Bến Hải - nơi ươm mầm những ước mơ. Trường chúng tôi tự hào với bề dày truyền thống, cơ sở vật chất hiện đại "xịn xò" và đội ngũ giáo viên tâm huyết. Đây không chỉ là nơi học tập mà còn là ngôi nhà thứ hai với vô vàn hoạt động ngoại khóa sôi nổi.
+                    </p>
+                </div>
+                <div class="image-box">
+                    <img src="https://scontent.fsgn5-7.fna.fbcdn.net/v/t39.30808-6/469353346_574920958573476_2566036202820324794_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=cc71e4&_nc_eui2=AeFq9UenT7EFYgNW6bVxtXOzYf6vsrSXyjRh_q-ytJfKNB0L8aQbSpH92bggSEMy8R-lVIaFnUSy19fLFZmJF1nv&_nc_ohc=skskjFCzDD4Q7kNvwH4_xAZ&_nc_oc=AdkD0ixcr4maGj3R9xP3gaQLZVnQDgRL5_9Ur9zeP4KGfUKM9HllBhYITUHt9JeVz30T9oqlHbWvWfdZBMBPJLW4&_nc_zt=23&_nc_ht=scontent.fsgn5-7.fna&_nc_gid=wNGAJLVaZv9yiUoQOJ1vCg&oh=00_Afo0kEd-iPrhNzVeLPZDs22IWokq_OD2UO1ALzcEuDzxaw&oe=69812FB1" alt="Ảnh Trường Học">
+                </div>
+            </div>
+        </section>
+
+        <section id="lop">
+            <div class="zigzag-content reverse">
+                <div class="text-box" style="border-left-color: #ff758c;"> <h2 style="border-bottom-color: #764ba2;"><i class="fas fa-chalkboard-teacher" style="color:#ff758c; margin-right:10px;"></i> Tập Thể Lớp Vô Địch</h2>
+                    <p>
+                        Lớp 12D - "Đoàn kết là chấp hết!". Chúng tôi là một tập thể 46 thành viên siêu quậy nhưng cũng siêu chăm. Không chỉ dẫn đầu trong các phong trào học tập mà còn là "trùm" các lễ hội của trường. Phương châm của lớp: "Học hết sức, chơi hết mình".
+                    </p>
+                </div>
+                <div class="image-box">
+                     <img src="https://scontent.fsgn5-6.fna.fbcdn.net/v/t39.30808-6/480220494_122228700824022762_6645385679899753776_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEL8KH5s8Wg1sMryi92cQ50TF6km2ah07pMXqSbZqHTuj7smPuoqJ2B6nWula13qT0-7MS8CPIEuLj0Hpv5CY4V&_nc_ohc=d9Yi9uldAcAQ7kNvwHS17Xy&_nc_oc=Adn133bOveHrpl1j1qmtNUlZDa7uuyklVTlSF5qHQVb5khpYRPGMhe0LE4fOdFobk15-GEeuFmRV1gs_xKf6QIiW&_nc_zt=23&_nc_ht=scontent.fsgn5-6.fna&_nc_gid=l7uvKF_PRR-2X1-4Kn2Odg&oh=00_AfryINJqftrZaEMGVqf2pvYxmKGZfsaFbn9UinAyPsMo3w&oe=69813A9B" alt="Ảnh Tập Thể Lớp">
+                </div>
+            </div>
+        </section>
+
+        <section id="nhom">
+            <h2><span class="gradient-text">Biệt Đội Siêu Nhân</span></h2>
+            
+            <div class="team-grid">
+                <div class="member-card">
+                    <div class="avatar-wrapper">
+                        <img src="https://scontent.fsgn5-6.fna.fbcdn.net/v/t39.30808-6/480442744_122228704316022762_5140634066106228128_n.jpg?stp=c342.0.1365.1365a_dst-jpg_s206x206_tt6&_nc_cat=109&ccb=1-7&_nc_sid=50ad20&_nc_eui2=AeGbtncN9xZeWkpyerVfHIDOSU-SU_ib-ktJT5JT-Jv6Sy4XMDya7QqR3KJulGRqqk6EP-NvAR6CjCZbUVc9N-1X&_nc_ohc=ySjadtCGZzEQ7kNvwE-sJaS&_nc_oc=AdlNYvuLUkGh89RGZf6Edym1UQEWxJkMG6DQjTCnHcy014k3uLkv_ogFVoJQbZ7OJFdtlHN-V9qAHOc_biBeLUa4&_nc_zt=23&_nc_ht=scontent.fsgn5-6.fna&_nc_gid=9zvfNQcRfB95SqFcziOPMQ&oh=00_Afpy5_1egkFjckEbW6cvUw98M-SWWXBHZIeKnBCr6Q7ELA&oe=698141AA" alt="Chiến kẹng" class="avatar">
+                    </div>
+                    <h3>Võ Văn Chiến </h3>
+                    <span class="role">Nhóm Trưởng / Coder</span>
+                    <p class="hobbies">
+                        <i class="fas fa-quote-left" style="color: #ccc;"></i>
+                        Thích code dạo, ngủ nướng và gánh team.
+                        <i class="fas fa-quote-right" style="color: #ccc;"></i>
+                    </p>
+                </div>
+
+                <div class="member-card">
+                    <div class="avatar-wrapper">
+                        <img src="https://scontent.fsgn5-13.fna.fbcdn.net/v/t39.30808-1/600121953_873011641882551_8144834423629678745_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=106&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFX4TYMcSIyxoX6h0J1vlTRhEsy8k5eA_eESzLyTl4D947FNM98F5sKSttZF4YpkWh8G5hBihab66H6RjYsOJPV&_nc_ohc=gVnPGe_1aGIQ7kNvwEVjSb3&_nc_oc=Adm7GPSQeptn0Rb2lAKH7kPOYZeLYUGSev9GKttzR2rJWcLOgpKep1XI3BK130EsuCCDQJj1z8y1szEZf3S94O66&_nc_zt=24&_nc_ht=scontent.fsgn5-13.fna&_nc_gid=Q_-IPj9JitRiQwbuTrkPBA&oh=00_AfoDENBidYaT5tiXhouX-G6WNFI2izufhqBEDh9G8UOU0g&oe=69814958" alt="Hà My" class="avatar">
+                    </div>
+                    <h3>Hoàng Hà My </h3>
+                    <span class="role">Thư Ký / Designer</span>
+                    <p class="hobbies">
+                        <i class="fas fa-quote-left" style="color: #ccc;"></i>
+                        Đam mê chụp ảnh sống ảo, nghe nhạc Kpop và uống trà sữa full topping.
+                        <i class="fas fa-quote-right" style="color: #ccc;"></i>
+                    </p>
+                </div>
+
+                <div class="member-card">
+                    <div class="avatar-wrapper">
+                         <img src="https://scontent.fsgn5-1.fna.fbcdn.net/v/t39.30808-1/550091187_802588685476612_4619548587745268576_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=107&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeFeiQ5n8CiNOveSlvX6xnKQ7CdbI7koIVjsJ1sjuSghWO_XpytJ_2H0czXej5K6VGyRSPOfrI-s61rckrtZJ2J9&_nc_ohc=guyEXNZF_cIQ7kNvwFJhxur&_nc_oc=AdlEiJTlCZTZqJhNf9GQZKA0UeooPZhjZePQca0taPzuml9WZNIwrwpePINsJA4y-CUbADAmr9eLos7KKoXeaMmZ&_nc_zt=24&_nc_ht=scontent.fsgn5-1.fna&_nc_gid=2v-YEpTrS1Q_e_KESVTtIA&oh=00_AfrEaXwcnkgS0a-mBCcbkpZaRHbSVkZpjfjmsq3ZjCEscg&oe=6981546A" alt="ông kẹ" class="avatar">
+                    </div>
+                    <h3>Trần Hữu Tuấn Minh</h3>
+                    <span class="role">Thành Viên / Presenter</span>
+                    <p class="hobbies">
+                         <i class="fas fa-quote-left" style="color: #ccc;"></i>
+                        Yêu thể thao, đặc biệt là bóng chuyền. Thích thuyết trình chém gió.
+                        <i class="fas fa-quote-right" style="color: #ccc;"></i>
+                    </p>
+                </div>
+                
+                <div  class="member-card">
+                    <div class="avatar-wrapper">
+                         <img src="https://scontent.fsgn5-7.fna.fbcdn.net/v/t39.30808-1/565188830_842157998477310_206144146566470047_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=110&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeFeJA0muRqEMlIuNX990jwhQsl5WKDizhRCyXlYoOLOFJb2XfxRg31UGFar-blvtvnGLQPN8QjiQeAYvoIu_U_S&_nc_ohc=_EKHDManlBQQ7kNvwGJO8t3&_nc_oc=AdlHUCoQWW6o7ioWf39u0PNMgWGjRG37N_H3oOFoRUh4ZqBZX9TfMfVy-8LVa8lN98cKUP-iefEvPGcElvYLbqP2&_nc_zt=24&_nc_ht=scontent.fsgn5-7.fna&_nc_gid=x_Y7MiSAIIa0PoGIP_MzAQ&oh=00_Afpx-zuNz2fu9BIv3hxhiaTCsReMSDsiYe37S2yF7PhITQ&oe=69815418" alt="Tr lâm" class="avatar">
+                    </div>
+                    <h3 >Trần Hữu Lâm </h3>
+                    <span class="role">Thành Viên / Presenter</span>
+                    <p class="hobbies">
+                         <i class="fas fa-quote-left" style="color: #ccc;"></i>
+                        Yêu thể thao, đặc biệt là cầu lông. Thích làm bánh.
+                        <i class="fas fa-quote-right" style="color: #ccc;"></i>
+                    </p>
+                </div>
+                
+                <div  class="member-card">
+                    <div class="avatar-wrapper">
+                         <img src="https://scontent.fsgn5-13.fna.fbcdn.net/v/t39.30808-6/475765223_122225348726022762_8672263563020582840_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFyXXLMKDKcDmx5ghapOjmeDeuz8A_K5REN67PwD8rlEaSO_wA5jbsb6vU277GkClvCLcfdggc-uPUr2AnVufdi&_nc_ohc=7J8wzxRSQssQ7kNvwFj6gXX&_nc_oc=AdlgCCLFmwHR2_o0SsgBy5JauxRF-nPPYj8brOPJ9log1Wg_BlPag4w0QN5yJxQJ0DHEYCBg4pwqtNhQHk0jiK-P&_nc_zt=23&_nc_ht=scontent.fsgn5-13.fna&_nc_gid=UmVimJwMFCnSe5onR-YZqA&oh=00_AfqLYmBOQaXjjKQt-b4KbHUts7F5Qqq-V-8q2fgIIrfFpg&oe=69816700" alt="Mái chéo" class="avatar">
+                    </div>
+                    <h3 >Nguyễn Phú Quảng  </h3>
+                    <span class="role">Thành Viên / Presenter</span>
+                    <p class="hobbies">
+                         <i class="fas fa-quote-left" style="color: #ccc;"></i>
+                        Yêu đời, yêu địa thích chơi thể thao đặc biệt là bóng chuyền. 
+                        <i class="fas fa-quote-right" style="color: #ccc;"></i>
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="music-widget">
+        <div class="music-icon"><i class="fas fa-music fa-spin"></i></div>
+        <audio controls loop >
+            <source src="video/LYRICS_Mnh_Cng_Nhau_ng_Bng_-_Thy_Chi_KituChat.mp3"type="audio/mpeg">
+            Trình duyệt của bạn không hỗ trợ phát nhạc.
+        </audio>
+    </div>
+
+    <footer>
+        <p>Made with <i class="fas fa-heart" style="color: #ff758c;"></i> by Nhóm Siêu Nhân | Bài Tập Tin Học 12D</p>
+    </footer>
+    <hr>
+
+</body>
+</html>
+
+```
